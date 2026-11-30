@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 Inline &lt;svg&gt; Demo - ID 1629</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #fce4ec;
+      color: #c2185b;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .demo-box {
+      border: 2px dashed #d81b60;
+      padding: 20px;
+      margin: 16px 0;
+      border-radius: 6px;
+      background: #fafafa;
+      text-align: center;
+    }
+    svg {
+      border: 1px solid #ddd;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    svg:hover {
+      transform: scale(1.02);
+    }
+    .compat-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      text-align: left;
+    }
+    a.back {
+      text-decoration: none;
+      color: #d81b60;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .status-ok {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">&larr; Back to Dashboard</a>
+  <span class="badge">Category: 2D/3D Graphics | Student ID: 1629</span>
+  
+  <h1>HTML5 Inline &lt;svg&gt; Element</h1>
+  <p>HTML5 allows embedding Scalable Vector Graphics (SVG) directly inside HTML markup without <code>&lt;object&gt;</code> or <code>&lt;embed&gt;</code> wrappers.</p>
+
+  <!-- Live Demo -->
+  <h2>1. Live Working Demo</h2>
+  <div class="demo-box">
+    <!-- Inline SVG Demo: scalable logo / icon with shapes and gradient -->
+    <svg width="340" height="150" viewBox="0 0 340 150">
+      <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ff8a80;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#d81b60;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+      
+      <!-- Rounded rectangle background -->
+      <rect x="10" y="10" width="320" height="130" rx="15" fill="#fdf2f4" stroke="#d81b60" stroke-width="2" />
+      
+      <!-- Gradient Circle -->
+      <circle cx="65" cy="75" r="35" fill="url(#grad1)" />
+      <polygon points="65,55 75,70 90,72 80,84 82,98 65,90 48,98 50,84 40,72 55,70" fill="#ffffff" />
+
+      <!-- Text elements -->
+      <text x="120" y="65" font-size="20" font-weight="bold" fill="#880e4f" font-family="Arial">HTML5 INLINE SVG</text>
+      <text x="120" y="90" font-size="13" fill="#666" font-family="Arial">Infinite Scale &bull; Zero Pixelation</text>
+      <text x="120" y="112" font-size="11" fill="#ad1457" font-weight="bold" font-family="Arial">Student ID: 1629</text>
+    </svg>
+    <p><small>Hover over the SVG graphic. It stays sharp at any screen zoom!</small></p>
+  </div>
+
+  <!-- How It Works -->
+  <h2>2. How It Works (Student Notes)</h2>
+  <ul>
+    <li><strong>Retained-Mode Graphics:</strong> Unlike Canvas, SVG creates actual DOM nodes. Each shape (<code>&lt;circle&gt;</code>, <code>&lt;rect&gt;</code>) can be selected, styled with CSS, and attached to JS click handlers.</li>
+    <li><strong>HTML4 vs HTML5:</strong> In HTML4, SVG could only be embedded via external files inside <code>&lt;embed src="graphic.svg"&gt;</code> requiring Adobe SVG Viewer plugin. HTML5 parses SVG directly in standard DOM.</li>
+    <li><strong>Resolution Independence:</strong> Perfect for logos, icons, diagrams, and responsive UI components.</li>
+  </ul>
+
+  <!-- Backward Compatibility -->
+  <h2>3. Backward Compatibility (IE6 &ndash; IE8)</h2>
+  <div class="compat-box">
+    <p><strong>Browser Status:</strong> <span id="compat-status" class="status-ok">Native Support Active &check;</span></p>
+    <p><strong>Legacy Problem:</strong> IE8 does not understand SVG tags and ignores them completely.</p>
+    <p><strong>Standard Fallback Strategy:</strong> Use feature detection to fall back to a static PNG image, or use Modernizr:</p>
+    <pre>&lt;!-- Modern feature detection fallback --&gt;
+&lt;svg width="100" height="100" class="svg-graphic"&gt;
+  &lt;circle cx="50" cy="50" r="40" fill="green" /&gt;
+&lt;/svg&gt;
+
+&lt;!-- Fallback for legacy browsers without SVG: --&gt;
+&lt;!--[if lt IE 9]&gt;
+  &lt;img src="fallback-graphic.png" alt="Fallback Graphic" width="100" height="100" /&gt;
+&lt;![endif]--&gt;</pre>
+  </div>
+</div>
+
+<script>
+  var supportsSvg = !!(document.createElementNS && document.createElementNS('http://www.w3.org/2000/svg', 'svg').createSVGRect);
+  var statusSpan = document.getElementById('compat-status');
+  if (supportsSvg) {
+    statusSpan.innerHTML = "Native Inline SVG Supported &check;";
+  } else {
+    statusSpan.innerHTML = "Not Supported - Fallback PNG rendered";
+    statusSpan.style.color = "#d84315";
+  }
+</script>
+
+</body>
+</html>

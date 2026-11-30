@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 &lt;video&gt; Tag Demo - ID 1629</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #e8eaf6;
+      color: #283593;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .demo-box {
+      border: 2px dashed #3949ab;
+      padding: 16px;
+      margin: 16px 0;
+      border-radius: 6px;
+      background: #fafafa;
+      text-align: center;
+    }
+    video {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 6px;
+      background: #000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .compat-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      text-align: left;
+    }
+    a.back {
+      text-decoration: none;
+      color: #3949ab;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .status-ok {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">&larr; Back to Dashboard</a>
+  <span class="badge">Category: Native Multimedia | Student ID: 1629</span>
+  
+  <h1>HTML5 &lt;video&gt; Element</h1>
+  <p>The <code>&lt;video&gt;</code> tag embeds native video content without needing third-party plugins like Adobe Flash.</p>
+
+  <!-- Live Demo -->
+  <h2>1. Live Working Demo</h2>
+  <div class="demo-box">
+    <video controls width="320" height="240">
+      <source src="sample.mp4" type="video/mp4">
+      <!-- Fallback content for legacy browsers -->
+      <p style="color: #c62828; padding: 10px;">
+        Your browser does not support native HTML5 video.
+        <a href="sample.mp4" download>Download the video file</a> instead.
+      </p>
+    </video>
+    <p><small>Click play above to test playback of the local test video.</small></p>
+  </div>
+
+  <!-- How It Works -->
+  <h2>2. How It Works (Student Notes)</h2>
+  <ul>
+    <li><strong>Definition:</strong> Native HTML tag to play video streams directly via browser hardware acceleration.</li>
+    <li><strong>HTML4 vs HTML5:</strong> In HTML4, playing video strictly required proprietary plugins like Adobe Flash or Apple QuickTime (using <code>&lt;object&gt;</code> or <code>&lt;embed&gt;</code>), causing security vulnerabilities and battery drain.</li>
+    <li><strong>Key Attributes:</strong> <code>controls</code> (play/pause/volume), <code>autoplay</code>, <code>loop</code>, <code>muted</code>, and <code>poster</code>.</li>
+  </ul>
+
+  <!-- Backward Compatibility -->
+  <h2>3. Backward Compatibility Strategy</h2>
+  <div class="compat-box">
+    <p><strong>Browser Status:</strong> <span id="compat-status" class="status-ok">Native Support Active &check;</span></p>
+    <p><strong>Legacy Fallback Technique:</strong> Content placed inside the <code>&lt;video&gt;...&lt;/video&gt;</code> tags is completely ignored by modern browsers, but automatically rendered by legacy browsers (IE6-8) that do not understand the tag.</p>
+    <p><strong>Fallback Code Pattern:</strong></p>
+    <pre>&lt;video controls width="480" height="320"&gt;
+  &lt;source src="sample.mp4" type="video/mp4"&gt;
+  &lt;source src="sample.webm" type="video/webm"&gt;
+  
+  &lt;!-- Legacy Fallback: Flash Player or Direct Download Link --&gt;
+  &lt;object type="application/x-shockwave-flash" data="player.swf" width="480" height="320"&gt;
+    &lt;param name="movie" value="player.swf" /&gt;
+    &lt;p&gt;No video playback capabilities found. 
+       &lt;a href="sample.mp4"&gt;Download MP4&lt;/a&gt; to play locally.&lt;/p&gt;
+  &lt;/object&gt;
+&lt;/video&gt;</pre>
+  </div>
+</div>
+
+<script>
+  var hasVideo = !!document.createElement('video').canPlayType;
+  var statusSpan = document.getElementById('compat-status');
+  if (hasVideo) {
+    statusSpan.innerHTML = "Native HTML5 Video Supported &check;";
+  } else {
+    statusSpan.innerHTML = "Not supported - Fallback content displayed";
+    statusSpan.style.color = "#d84315";
+  }
+</script>
+
+</body>
+</html>

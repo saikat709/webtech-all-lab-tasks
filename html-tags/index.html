@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment Demo Dashboard - Student ID 1629</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 30px 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    header {
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      color: #1a237e;
+    }
+    .meta {
+      color: #666;
+      font-size: 14px;
+    }
+    .report-link-banner {
+      background: #e8eaf6;
+      border: 1px solid #c5cae9;
+      border-radius: 6px;
+      padding: 12px 18px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .report-link-banner a {
+      background: #1a237e;
+      color: white;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fafafa;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      border-color: #1a237e;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+    .tag-semantic { background: #e3f2fd; color: #0d47a1; }
+    .tag-media { background: #ede7f6; color: #4a148c; }
+    .tag-graphics { background: #fce4ec; color: #880e4f; }
+    .tag-forms { background: #e0f2f1; color: #004d40; }
+    .tag-api { background: #e8f5e9; color: #1b5e20; }
+
+    .card h3 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: #212121;
+    }
+    .card p {
+      margin: 0 0 12px 0;
+      font-size: 13px;
+      color: #666;
+      line-height: 1.4;
+    }
+    .card a.btn {
+      text-decoration: none;
+      background: #ffffff;
+      color: #1a237e;
+      border: 1px solid #1a237e;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .card a.btn:hover {
+      background: #1a237e;
+      color: white;
+    }
+    footer {
+      margin-top: 35px;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 15px;
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Evolution of HTML5 &amp; Backward Compatibility</h1>
+    <div class="meta">
+      <strong>Student ID:</strong> 1629 &bull; 
+      <strong>Course:</strong> Web Technologies &bull; 
+      <strong>Assignment Deliverable</strong>
+    </div>
+  </header>
+
+  <div class="report-link-banner">
+    <div>
+      <strong>Formal Technical Report Available:</strong>
+      <div style="font-size: 13px; color: #555;">Exported as formal PDF (1629.pdf) covering all 4 pillars and compatibility strategies.</div>
+    </div>
+    <a href="1629.pdf" target="_blank">Open 1629.pdf</a>
+  </div>
+
+  <h2>10 HTML5 Feature Demonstrations</h2>
+  <p style="font-size: 14px; color: #555;">Click on any demonstration below to see the live working feature, student notes, and fallback implementation for legacy browsers:</p>
+
+  <div class="grid">
+    <!-- 1. Article -->
+    <div class="card">
+      <div>
+        <span class="tag tag-semantic">Semantic Elements</span>
+        <h3>&lt;article&gt;</h3>
+        <p>Self-contained syndicatable content block replacing generic div soup.</p>
+      </div>
+      <a href="article.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 2. Nav -->
+    <div class="card">
+      <div>
+        <span class="tag tag-semantic">Semantic Elements</span>
+        <h3>&lt;nav&gt;</h3>
+        <p>Major site navigation landmark for assistive tech and clean DOM.</p>
+      </div>
+      <a href="nav.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 3. Video -->
+    <div class="card">
+      <div>
+        <span class="tag tag-media">Native Multimedia</span>
+        <h3>&lt;video&gt;</h3>
+        <p>Native hardware-accelerated video playback without Flash plugins.</p>
+      </div>
+      <a href="video.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 4. Audio -->
+    <div class="card">
+      <div>
+        <span class="tag tag-media">Native Multimedia</span>
+        <h3>&lt;audio&gt;</h3>
+        <p>Native browser audio playback with built-in controls and fallbacks.</p>
+      </div>
+      <a href="audio.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 5. Canvas -->
+    <div class="card">
+      <div>
+        <span class="tag tag-graphics">2D/3D Graphics</span>
+        <h3>&lt;canvas&gt;</h3>
+        <p>Scriptable immediate-mode 2D bitmap drawing and animation via JS.</p>
+      </div>
+      <a href="canvas.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 6. SVG -->
+    <div class="card">
+      <div>
+        <span class="tag tag-graphics">2D/3D Graphics</span>
+        <h3>Inline &lt;svg&gt;</h3>
+        <p>Scalable vector graphics directly inside HTML with infinite crispness.</p>
+      </div>
+      <a href="svg.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 7. Datalist -->
+    <div class="card">
+      <div>
+        <span class="tag tag-forms">Form Controls</span>
+        <h3>&lt;datalist&gt;</h3>
+        <p>Native autocomplete suggestion dropdown with zero JavaScript required.</p>
+      </div>
+      <a href="datalist.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 8. Form Inputs -->
+    <div class="card">
+      <div>
+        <span class="tag tag-forms">Form Controls</span>
+        <h3>New Input Types</h3>
+        <p>Types date, email, range, color with native client-side validation.</p>
+      </div>
+      <a href="form-inputs.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 9. localStorage -->
+    <div class="card">
+      <div>
+        <span class="tag tag-api">Storage &amp; APIs</span>
+        <h3>localStorage</h3>
+        <p>5MB+ client-side key-value storage persisting across page reloads.</p>
+      </div>
+      <a href="localstorage.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+
+    <!-- 10. Geolocation -->
+    <div class="card">
+      <div>
+        <span class="tag tag-api">Storage &amp; APIs</span>
+        <h3>Geolocation API</h3>
+        <p>Native device latitude/longitude positioning with user consent.</p>
+      </div>
+      <a href="geolocation.html" class="btn">Launch Demo &rarr;</a>
+    </div>
+  </div>
+
+  <footer>
+    Student ID: 1629 &bull; Web Technologies Assignment &bull; All demos work standalone without external CDN dependencies.
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 &lt;datalist&gt; Demo - ID 1629</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f2f1;
+      color: #00695c;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .demo-box {
+      border: 2px dashed #00897b;
+      padding: 20px;
+      margin: 16px 0;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+    input[type="text"] {
+      width: 100%;
+      max-width: 320px;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .compat-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      text-align: left;
+    }
+    a.back {
+      text-decoration: none;
+      color: #00897b;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .status-ok {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">&larr; Back to Dashboard</a>
+  <span class="badge">Category: Form Controls & Validation | Student ID: 1629</span>
+  
+  <h1>HTML5 &lt;datalist&gt; Element</h1>
+  <p>The <code>&lt;datalist&gt;</code> tag provides an "autocomplete" list of predefined options for an <code>&lt;input&gt;</code> element without locking the user out of typing custom values.</p>
+
+  <!-- Live Demo -->
+  <h2>1. Live Working Demo</h2>
+  <div class="demo-box">
+    <label for="course-choice">Choose or type a Web Technology:</label>
+    <input list="tech-list" id="course-choice" name="course-choice" placeholder="Start typing (e.g. JavaScript)...">
+    
+    <datalist id="tech-list">
+      <option value="HTML5">
+      <option value="CSS3">
+      <option value="JavaScript">
+      <option value="Canvas API">
+      <option value="Web Storage">
+      <option value="Responsive Web Design">
+    </datalist>
+    <p><small>Type a letter like 'C' or double-click the box above to see the native suggestion dropdown.</small></p>
+  </div>
+
+  <!-- How It Works -->
+  <h2>2. How It Works (Student Notes)</h2>
+  <ul>
+    <li><strong>Definition:</strong> Binds to an input via the <code>list</code> attribute matching the datalist's <code>id</code>.</li>
+    <li><strong>HTML4 vs HTML5:</strong> In HTML4, you either had a free-text <code>&lt;input type="text"&gt;</code> or a restricted <code>&lt;select&gt;</code> menu. Datalist combines both: freedom to type anything + smart auto-suggestions.</li>
+    <li><strong>Zero JavaScript:</strong> Works natively without heavy third-party autocomplete plugins (like jQuery UI Autocomplete).</li>
+  </ul>
+
+  <!-- Backward Compatibility -->
+  <h2>3. Backward Compatibility (Graceful Fallback Pattern)</h2>
+  <div class="compat-box">
+    <p><strong>Browser Status:</strong> <span id="compat-status" class="status-ok">Native Support Active &check;</span></p>
+    <p><strong>The Legacy Behavior:</strong> Legacy browsers (like IE9 and older) simply ignore <code>&lt;datalist&gt;</code> and treat the input as a regular text input. Nothing breaks!</p>
+    <p><strong>Elegant WHATWG Fallback Pattern (Select Inside Datalist):</strong></p>
+    <pre>&lt;label for="fav-tech"&gt;Favorite Tech:&lt;/label&gt;
+&lt;input list="tech-options" id="fav-tech" name="fav-tech"&gt;
+
+&lt;datalist id="tech-options"&gt;
+  &lt;!-- Modern browsers read &lt;option&gt; tags; legacy browsers render the &lt;select&gt;! --&gt;
+  &lt;select name="fav-tech-fallback"&gt;
+    &lt;option value="HTML5"&gt;HTML5&lt;/option&gt;
+    &lt;option value="CSS3"&gt;CSS3&lt;/option&gt;
+    &lt;option value="JavaScript"&gt;JavaScript&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/datalist&gt;</pre>
+  </div>
+</div>
+
+<script>
+  var isDatalistSupported = 'options' in document.createElement('datalist');
+  var statusSpan = document.getElementById('compat-status');
+  if (isDatalistSupported) {
+    statusSpan.innerHTML = "Native &lt;datalist&gt; Supported &check;";
+  } else {
+    statusSpan.innerHTML = "Not Supported - Falling back to standard input";
+    statusSpan.style.color = "#d84315";
+  }
+</script>
+
+</body>
+</html>

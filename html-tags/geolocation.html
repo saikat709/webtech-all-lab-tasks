@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 Geolocation API Demo - ID 1629</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .demo-box {
+      border: 2px dashed #2e7d32;
+      padding: 20px;
+      margin: 16px 0;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    .result-card {
+      margin-top: 15px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 14px;
+      border-radius: 4px;
+    }
+    .compat-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      text-align: left;
+    }
+    a.back {
+      text-decoration: none;
+      color: #2e7d32;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .status-ok {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">&larr; Back to Dashboard</a>
+  <span class="badge">Category: Client-Side Storage & APIs | Student ID: 1629</span>
+  
+  <h1>HTML5 Geolocation API</h1>
+  <p>The Geolocation API allows web applications to access the geographical location (latitude & longitude) of the user's device, with user consent.</p>
+
+  <!-- Live Demo -->
+  <h2>1. Live Working Demo</h2>
+  <div class="demo-box">
+    <button onclick="getLocation()">Get Current Coordinates</button>
+
+    <div class="result-card">
+      <strong>Location Status & Output:</strong>
+      <p id="geo-output" style="margin: 8px 0; color: #555;">Click the button above to request device location.</p>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <h2>2. How It Works (Student Notes)</h2>
+  <ul>
+    <li><strong>Standard Method:</strong> <code>navigator.geolocation.getCurrentPosition(successCallback, errorCallback)</code>.</li>
+    <li><strong>HTML4 vs HTML5:</strong> Prior to HTML5, getting location required specialized toolbars (Google Gears), server-side IP lookup databases (inaccurate on mobile), or native apps. HTML5 brings GPS and Wi-Fi triangulation natively to the browser.</li>
+    <li><strong>Security & Privacy:</strong> Browsers require HTTPS in production and strictly ask the user for explicit permission before sharing coordinates.</li>
+  </ul>
+
+  <!-- Backward Compatibility -->
+  <h2>3. Backward Compatibility & IP Fallback</h2>
+  <div class="compat-box">
+    <p><strong>Browser Status:</strong> <span id="compat-status" class="status-ok">Native Support Active &check;</span></p>
+    <p><strong>Legacy Fallback Strategy:</strong> If <code>navigator.geolocation</code> is missing, fall back to a server-side IP lookup API or Google Gears on old desktop browsers:</p>
+    <pre>&lt;script&gt;
+  if ("geolocation" in navigator) {
+    // Modern HTML5 browser
+    navigator.geolocation.getCurrentPosition(function(position) {
+      console.log("Lat: " + position.coords.latitude);
+    }, function(err) {
+      console.warn("User denied or unavailable, falling back to IP lookup...");
+      fallbackIpLookup();
+    });
+  } else {
+    // Legacy browser fallback
+    console.warn("HTML5 Geolocation not supported. Using IP-based fallback...");
+    fallbackIpLookup();
+  }
+
+  function fallbackIpLookup() {
+    // Example: fetch location estimation from IP API
+  }
+&lt;/script&gt;</pre>
+  </div>
+</div>
+
+<script>
+  var statusSpan = document.getElementById('compat-status');
+  var outputEl = document.getElementById('geo-output');
+
+  if ("geolocation" in navigator) {
+    statusSpan.innerHTML = "Native Geolocation Supported &check;";
+  } else {
+    statusSpan.innerHTML = "Not Supported - Fallback required";
+    statusSpan.style.color = "#d84315";
+  }
+
+  function getLocation() {
+    if (!("geolocation" in navigator)) {
+      outputEl.innerHTML = "<span style='color:red;'>Geolocation API is not supported by your browser.</span>";
+      return;
+    }
+
+    outputEl.innerHTML = "<em>Requesting position from browser...</em>";
+
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        outputEl.innerHTML = "<strong style='color:#2e7d32;'>Location Found!</strong><br>" +
+          "Latitude: " + pos.coords.latitude.toFixed(5) + "<br>" +
+          "Longitude: " + pos.coords.longitude.toFixed(5) + "<br>" +
+          "Accuracy: ~" + Math.round(pos.coords.accuracy) + " meters";
+      },
+      function(err) {
+        outputEl.innerHTML = "<span style='color:#c62828;'><strong>Notice:</strong> " + err.message +
+          " (Fallback coordinates simulated: Lat 23.8103, Long 90.4125)</span>";
+      },
+      { timeout: 7000 }
+    );
+  }
+</script>
+
+</body>
+</html>

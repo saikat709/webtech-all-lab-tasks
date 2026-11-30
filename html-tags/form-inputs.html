@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 New Form Input Types Demo - ID 1629</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #e0f7fa;
+      color: #006064;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .demo-box {
+      border: 2px dashed #00838f;
+      padding: 20px;
+      margin: 16px 0;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    input[type="text"], input[type="email"], input[type="date"] {
+      width: 100%;
+      max-width: 320px;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    input:focus {
+      outline: none;
+      border-color: #00838f;
+    }
+    .range-val {
+      font-weight: bold;
+      color: #00838f;
+      margin-left: 10px;
+    }
+    button[type="submit"] {
+      background: #00838f;
+      color: white;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    button[type="submit"]:hover {
+      background: #006064;
+    }
+    .compat-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+      text-align: left;
+    }
+    a.back {
+      text-decoration: none;
+      color: #00838f;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .status-ok {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">&larr; Back to Dashboard</a>
+  <span class="badge">Category: Form Controls & Validation | Student ID: 1629</span>
+  
+  <h1>HTML5 Next-Gen Form Controls</h1>
+  <p>HTML5 introduced dedicated input types (<code>email</code>, <code>date</code>, <code>color</code>, <code>range</code>) and native validation attributes (<code>required</code>, <code>placeholder</code>, <code>pattern</code>).</p>
+
+  <!-- Live Demo -->
+  <h2>1. Live Working Demo</h2>
+  <div class="demo-box">
+    <form id="testForm" onsubmit="event.preventDefault(); alert('Form successfully validated by HTML5 native constraints!');">
+      <div class="form-group">
+        <label for="user-email">Email Input (type="email", required):</label>
+        <input type="email" id="user-email" name="user-email" placeholder="student@university.edu" required>
+      </div>
+
+      <div class="form-group">
+        <label for="submit-date">Date Picker (type="date"):</label>
+        <input type="date" id="submit-date" name="submit-date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="color-picker">Color Picker (type="color"):</label>
+        <input type="color" id="color-picker" name="color-picker" value="#00838f">
+      </div>
+
+      <div class="form-group">
+        <label for="range-slider">Range Slider (type="range", min="0", max="100"):</label>
+        <input type="range" id="range-slider" name="range-slider" min="0" max="100" value="75" oninput="document.getElementById('range-val').innerText = this.value">
+        <span id="range-val" class="range-val">75%</span>
+      </div>
+
+      <button type="submit">Submit Form (Tests Native Validation)</button>
+    </form>
+  </div>
+
+  <!-- How It Works -->
+  <h2>2. How It Works (Student Notes)</h2>
+  <ul>
+    <li><strong>Client-Side Validation:</strong> The browser validates formats before submission (e.g. valid email structure, date calendar) without requiring client-side JS or server roundtrips.</li>
+    <li><strong>Mobile Keyboard Optimization:</strong> On smartphones, <code>type="email"</code> brings up the '@' symbol on the virtual keyboard; <code>type="tel"</code> brings up the numeric dial pad.</li>
+    <li><strong>New Attributes:</strong> <code>placeholder</code> (hint text), <code>required</code> (mandatory), <code>pattern</code> (regex check).</li>
+  </ul>
+
+  <!-- Backward Compatibility -->
+  <h2>3. Backward Compatibility & Graceful Degradation</h2>
+  <div class="compat-box">
+    <p><strong>Browser Status:</strong> <span id="compat-status" class="status-ok">Native Support Active &check;</span></p>
+    <p><strong>The HTML Fallback Golden Rule:</strong> When an older browser encounters an unknown <code>type</code> value (like <code>type="date"</code> in IE8), it automatically falls back to <code>type="text"</code>! The input remains completely functional.</p>
+    <p><strong>Feature Detection & Polyfill Strategy:</strong></p>
+    <pre>&lt;script&gt;
+  // Feature detection for date picker
+  var input = document.createElement('input');
+  input.setAttribute('type', 'date');
+  var hasNativeDatePicker = (input.type !== 'text');
+
+  if (!hasNativeDatePicker) {
+    // Load a lightweight JavaScript datepicker polyfill (e.g. Flatpickr or jQuery UI)
+    console.log("Legacy browser: Loading JavaScript datepicker polyfill...");
+  }
+&lt;/script&gt;</pre>
+  </div>
+</div>
+
+<script>
+  var testInput = document.createElement('input');
+  testInput.setAttribute('type', 'date');
+  var isDateSupported = (testInput.type === 'date');
+  var statusSpan = document.getElementById('compat-status');
+  if (isDateSupported) {
+    statusSpan.innerHTML = "Native Form Controls & Datepicker Supported &check;";
+  } else {
+    statusSpan.innerHTML = "Legacy browser detected - Defaulting to type='text'";
+    statusSpan.style.color = "#d84315";
+  }
+</script>
+
+</body>
+</html>

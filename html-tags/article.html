@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 &lt;article&gt; Tag Demo - ID 1629</title>
+  <!-- Backward compatibility for IE8 and older: make HTML5 block elements render as block -->
+  <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js"></script>
+  <![endif]-->
+  <script>
+    // Manual shim in pure JS for legacy browsers without CDN:
+    document.createElement('article');
+    document.createElement('header');
+    document.createElement('footer');
+  </script>
+  <style>
+    /* Legacy browser fallback rule: old browsers treat unknown tags as inline */
+    article, header, footer {
+      display: block;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: white;
+      padding: 24px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .badge {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #0d47a1;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .demo-box {
+      border: 2px dashed #0288d1;
+      padding: 16px;
+      margin: 16px 0;
+      border-radius: 6px;
+      background: #fafafa;
+    }
+    /* Styling the actual article */
+    article.blog-post {
+      background: #ffffff;
+      border-left: 4px solid #0288d1;
+      padding: 12px 18px;
+      border-radius: 4px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    article header h3 {
+      margin: 0 0 6px 0;
+      color: #0288d1;
+    }
+    article footer {
+      font-size: 12px;
+      color: #777;
+      margin-top: 10px;
+      border-top: 1px solid #eee;
+      padding-top: 6px;
+    }
+    .compat-box {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      padding: 12px;
+      margin-top: 20px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    a.back {
+      text-decoration: none;
+      color: #0288d1;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .status-ok {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="back">&larr; Back to Dashboard</a>
+  <span class="badge">Category: Semantic Elements | Student ID: 1629</span>
+  
+  <h1>HTML5 &lt;article&gt; Element</h1>
+  <p>The <code>&lt;article&gt;</code> tag represents a self-contained, independent piece of content such as a blog post, news story, or forum post.</p>
+
+  <!-- Live Demo -->
+  <h2>1. Live Working Demo</h2>
+  <div class="demo-box">
+    <article class="blog-post">
+      <header>
+        <h3>Breaking: HTML5 Makes Web Cleaner</h3>
+        <small>Published on: November 29, 2026 | Author: Student 1629</small>
+      </header>
+      <p>Before HTML5, web developers used generic <code>&lt;div class="article"&gt;</code> tags. HTML5 introduced semantic elements like <code>&lt;article&gt;</code> to give meaning to search engines and screen readers.</p>
+      <footer>
+        Tags: #HTML5 #SemanticWeb #CleanCode
+      </footer>
+    </article>
+  </div>
+
+  <!-- How It Works -->
+  <h2>2. How It Works (Student Notes)</h2>
+  <ul>
+    <li><strong>Definition:</strong> Encloses content that can stand on its own and be syndicated independently.</li>
+    <li><strong>HTML4 vs HTML5:</strong> Replaced endless <code>&lt;div class="post"&gt;</code> "div soup" with structured, accessible semantic markup.</li>
+    <li><strong>SEO & Accessibility:</strong> Helps screen readers, bots, and feed readers automatically extract the primary story.</li>
+  </ul>
+
+  <!-- Backward Compatibility -->
+  <h2>3. Backward Compatibility (IE6 &ndash; IE8)</h2>
+  <div class="compat-box">
+    <p><strong>Browser Status:</strong> <span id="compat-status" class="status-ok">Native Support Active &check;</span></p>
+    <p><strong>The Legacy Problem:</strong> Internet Explorer 8 and older do not recognize <code>&lt;article&gt;</code>. They treat it as an unknown inline tag and refuse to apply CSS styling directly to it.</p>
+    <p><strong>The Solution (HTML5 Shiv / Shim):</strong></p>
+    <pre>&lt;!-- 1. Tell IE that article is a block element in CSS --&gt;
+article { display: block; }
+
+&lt;!-- 2. Register element in JavaScript so IE can style it --&gt;
+&lt;!--[if lt IE 9]&gt;
+  &lt;script&gt;document.createElement('article');&lt;/script&gt;
+&lt;![endif]--&gt;</pre>
+  </div>
+</div>
+
+<script>
+  // Simple check
+  var testEl = document.createElement('article');
+  var isSupported = (testEl.toString() === '[object HTMLElement]');
+  var statusSpan = document.getElementById('compat-status');
+  if (isSupported) {
+    statusSpan.innerHTML = "Native HTML5 Support Detected &check;";
+  } else {
+    statusSpan.innerHTML = "Legacy browser detected - Shim fallback active";
+    statusSpan.style.color = "#d84315";
+  }
+</script>
+
+</body>
+</html>
